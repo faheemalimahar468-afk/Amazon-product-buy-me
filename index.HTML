@@ -1,0 +1,642 @@
+<!index.html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Saudi Best Deals</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header>
+    <div class="container nav">
+        <a href="index.html" class="logo">
+            🇸🇦 Saudi Best Deals
+        </a>
+
+        <a href="admin.html" class="admin-btn">
+            Admin
+        </a>
+    </div>
+</header>
+
+
+<main class="container">
+
+    <section class="hero">
+
+        <span>SAUDI ARABIA SHOPPING</span>
+
+        <h1>
+            Find The Best Products & Deals
+        </h1>
+
+        <p>
+            Discover useful products and check the latest
+            prices on Amazon.sa.
+        </p>
+
+    </section>
+
+
+    <section class="search-area">
+
+        <input
+            type="text"
+            id="search"
+            placeholder="Search products..."
+        >
+
+        <select id="category">
+
+            <option value="">
+                All Categories
+            </option>
+
+        </select>
+
+    </section>
+
+
+    <section
+        id="products"
+        class="product-grid">
+    </section>
+
+
+    <p
+        id="empty"
+        class="empty hidden">
+        No products found.
+    </p>
+
+</main>
+
+
+<footer>
+
+    <div class="container">
+
+        <p>
+            As an Amazon Associate, this site may earn
+            from qualifying purchases.
+        </p>
+
+    </div>
+
+</footer>
+
+
+<script src="script.js"></script>
+
+</body>
+</html>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f5f7fb;
+    color: #172033;
+}
+
+.container {
+    width: 92%;
+    max-width: 1120px;
+    margin: auto;
+}
+
+
+/* HEADER */
+
+header {
+    background: white;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.nav {
+    height: 70px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.logo {
+    color: #172033;
+    text-decoration: none;
+    font-size: 21px;
+    font-weight: bold;
+}
+
+.admin-btn {
+    text-decoration: none;
+    color: #172033;
+
+    border: 1px solid #ddd;
+
+    padding: 10px 18px;
+
+    border-radius: 8px;
+}
+
+
+/* HERO */
+
+.hero {
+    margin-top: 35px;
+
+    padding: 55px 40px;
+
+    border-radius: 20px;
+
+    background: #111827;
+
+    color: white;
+}
+
+.hero span {
+    font-size: 12px;
+    letter-spacing: 2px;
+}
+
+.hero h1 {
+    font-size: 42px;
+    margin: 12px 0;
+}
+
+.hero p {
+    color: #d1d5db;
+    font-size: 17px;
+}
+
+
+/* SEARCH */
+
+.search-area {
+    display: flex;
+
+    gap: 12px;
+
+    margin: 25px 0;
+}
+
+.search-area input,
+.search-area select {
+
+    width: 100%;
+
+    padding: 14px;
+
+    border: 1px solid #d8dee8;
+
+    border-radius: 10px;
+
+    font-size: 15px;
+}
+
+.search-area select {
+    max-width: 220px;
+}
+
+
+/* PRODUCTS */
+
+.product-grid {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(
+            auto-fill,
+            minmax(240px, 1fr)
+        );
+
+    gap: 20px;
+}
+
+.product {
+
+    background: white;
+
+    border-radius: 16px;
+
+    overflow: hidden;
+
+    border: 1px solid #e5e7eb;
+
+    transition: 0.2s;
+}
+
+.product:hover {
+
+    transform: translateY(-4px);
+
+    box-shadow:
+        0 10px 25px
+        rgba(0,0,0,.08);
+}
+
+.product img {
+
+    width: 100%;
+
+    height: 220px;
+
+    object-fit: cover;
+}
+
+.product-content {
+
+    padding: 18px;
+}
+
+.category {
+
+    font-size: 12px;
+
+    color: #777;
+
+    margin-bottom: 7px;
+}
+
+.product h3 {
+
+    margin: 5px 0;
+
+    font-size: 19px;
+}
+
+.description {
+
+    color: #6b7280;
+
+    font-size: 14px;
+
+    line-height: 1.5;
+}
+
+.price {
+
+    font-size: 21px;
+
+    font-weight: bold;
+
+    margin: 15px 0;
+}
+
+.buy-btn {
+
+    display: block;
+
+    text-align: center;
+
+    background: #ffb000;
+
+    color: #111;
+
+    text-decoration: none;
+
+    padding: 13px;
+
+    border-radius: 9px;
+
+    font-weight: bold;
+}
+
+
+/* FOOTER */
+
+footer {
+
+    background: white;
+
+    margin-top: 60px;
+
+    padding: 25px 0;
+
+    color: #687386;
+
+    font-size: 13px;
+}
+
+
+/* EMPTY */
+
+.empty {
+
+    text-align: center;
+
+    padding: 50px;
+
+    color: #777;
+}
+
+.hidden {
+    display: none;
+}
+
+
+/* MOBILE */
+
+@media(max-width:700px) {
+
+    .hero {
+        padding: 35px 25px;
+    }
+
+    .hero h1 {
+        font-size: 30px;
+    }
+
+    .search-area {
+        display: block;
+    }
+
+    .search-area select {
+        max-width: none;
+
+        margin-top: 10px;
+    }
+
+}
+const STORAGE_KEY = "saudi_products";
+
+
+const defaultProducts = [
+
+    {
+        id: 1,
+
+        name: "Wireless Earbuds",
+
+        price: 99,
+
+        category: "Electronics",
+
+        image:
+        "https://images.unsplash.com/photo-1606220945770-b5b6c2c55bf1?auto=format&fit=crop&w=900&q=80",
+
+        description:
+        "High quality wireless earbuds.",
+
+        amazon:
+        "https://www.amazon.sa/"
+    },
+
+
+    {
+        id: 2,
+
+        name: "Smart Watch",
+
+        price: 149,
+
+        category: "Electronics",
+
+        image:
+        "https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=900&q=80",
+
+        description:
+        "Modern smart watch for everyday use.",
+
+        amazon:
+        "https://www.amazon.sa/"
+    }
+
+];
+
+
+function getProducts() {
+
+    const data =
+        localStorage.getItem(STORAGE_KEY);
+
+    if (!data) {
+
+        localStorage.setItem(
+            STORAGE_KEY,
+            JSON.stringify(defaultProducts)
+        );
+
+        return defaultProducts;
+    }
+
+    return JSON.parse(data);
+}
+
+
+function saveProducts(products) {
+
+    localStorage.setItem(
+        STORAGE_KEY,
+        JSON.stringify(products)
+    );
+}
+
+
+/* DISPLAY PRODUCTS */
+
+function displayProducts(products) {
+
+    const container =
+        document.getElementById("products");
+
+    const empty =
+        document.getElementById("empty");
+
+    if (!container) return;
+
+
+    if (products.length === 0) {
+
+        container.innerHTML = "";
+
+        empty.classList.remove("hidden");
+
+        return;
+    }
+
+
+    empty.classList.add("hidden");
+
+
+    container.innerHTML = products.map(product => {
+
+        return `
+
+        <div class="product">
+
+            <img
+                src="${product.image}"
+                alt="${product.name}"
+            >
+
+            <div class="product-content">
+
+                <div class="category">
+                    ${product.category}
+                </div>
+
+                <h3>
+                    ${product.name}
+                </h3>
+
+                <p class="description">
+                    ${product.description}
+                </p>
+
+                <div class="price">
+                    ${product.price} SAR
+                </div>
+
+                <a
+                    href="${product.amazon}"
+                    target="_blank"
+                    rel="nofollow sponsored noopener"
+                    class="buy-btn"
+                >
+                    Check on Amazon.sa
+                </a>
+
+            </div>
+
+        </div>
+
+        `;
+
+    }).join("");
+}
+
+
+/* SEARCH */
+
+function searchProducts() {
+
+    const search =
+        document
+        .getElementById("search")
+        .value
+        .toLowerCase();
+
+
+    const category =
+        document
+        .getElementById("category")
+        .value;
+
+
+    const products =
+        getProducts();
+
+
+    const filtered =
+        products.filter(product => {
+
+            const matchesSearch =
+                product.name
+                .toLowerCase()
+                .includes(search);
+
+
+            const matchesCategory =
+                !category ||
+                product.category === category;
+
+
+            return (
+                matchesSearch &&
+                matchesCategory
+            );
+
+        });
+
+
+    displayProducts(filtered);
+}
+
+
+/* CATEGORIES */
+
+function loadCategories() {
+
+    const select =
+        document.getElementById("category");
+
+    if (!select) return;
+
+
+    const products =
+        getProducts();
+
+
+    const categories =
+        [...new Set(
+            products.map(
+                product => product.category
+            )
+        )];
+
+
+    categories.forEach(category => {
+
+        const option =
+            document.createElement("option");
+
+        option.value = category;
+
+        option.textContent = category;
+
+        select.appendChild(option);
+
+    });
+
+}
+
+
+/* START */
+
+document.addEventListener(
+    "DOMContentLoaded",
+    () => {
+
+        loadCategories();
+
+        displayProducts(
+            getProducts()
+        );
+
+
+        const search =
+            document.getElementById("search");
+
+        const category =
+            document.getElementById("category");
+
+
+        if (search) {
+
+            search.addEventListener(
+                "input",
+                searchProducts
+            );
+
+        }
+
+
+        if (category) {
+
+            category.addEventListener(
+                "change",
+                searchProducts
+            );
+
+        }
+
+    }
+);
